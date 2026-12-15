@@ -1,0 +1,427 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized administrator registry entry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "grantedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["uid", "grantedBy", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile containing role, contact details, and referral metadata.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "district": { "type": "string" },
+        "townVillage": { "type": "string" },
+        "role": { "type": "string", "enum": ["customer", "player", "admin"] },
+        "suspended": { "type": "boolean" },
+        "referralCode": { "type": "string" },
+        "referredByCode": { "type": "string" },
+        "referredByUid": { "type": "string" },
+        "onboardingCompleted": { "type": "boolean" },
+        "photoBase64": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["uid", "fullName", "email", "phone", "whatsapp", "district", "townVillage", "role", "suspended", "referralCode", "onboardingCompleted", "createdAt", "updatedAt"]
+    },
+    "PhoneRegistry": {
+      "title": "PhoneRegistry",
+      "description": "Uniqueness lock document for phone and WhatsApp numbers.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "kind": { "type": "string", "enum": ["phone", "whatsapp"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "kind", "createdAt"]
+    },
+    "ReferralCodeLookup": {
+      "title": "ReferralCodeLookup",
+      "description": "Public code-to-UID mapping for referral code validation without exposing user PII.",
+      "type": "object",
+      "properties": {
+        "referrerUid": { "type": "string" },
+        "code": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referrerUid", "code", "createdAt"]
+    },
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Cricket player listing with Instagram-style media gallery, match videos, privacy-consent-controlled contact info, and admin approval state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "photoBase64": { "type": "string" },
+        "galleryPhotos": { "type": "array" },
+        "matchVideos": { "type": "array" },
+        "age": { "type": "integer" },
+        "district": { "type": "string" },
+        "townVillage": { "type": "string" },
+        "allowPhoneCall": { "type": "boolean" },
+        "allowWhatsApp": { "type": "boolean" },
+        "publicPhone": { "type": "string" },
+        "publicWhatsApp": { "type": "string" },
+        "playingRole": { "type": "string", "enum": ["Batsman", "Bowler", "All-Rounder", "Wicketkeeper"] },
+        "designation": { "type": "string", "enum": ["Captain", "Vice Captain", "Senior Player", "Junior Player"] },
+        "battingStyle": { "type": "string" },
+        "bowlingStyle": { "type": "string" },
+        "yearsExperience": { "type": "integer" },
+        "achievements": { "type": "string" },
+        "availabilityNotes": { "type": "string" },
+        "preferredFormats": { "type": "array" },
+        "bookingCharge": { "type": "integer" },
+        "showBookingCharge": { "type": "boolean" },
+        "availabilityStatus": { "type": "string", "enum": ["Available", "Busy", "Unavailable"] },
+        "approvalStatus": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "rejectionReason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "age", "district", "townVillage", "allowPhoneCall", "allowWhatsApp", "publicPhone", "publicWhatsApp", "playingRole", "designation", "battingStyle", "bowlingStyle", "yearsExperience", "achievements", "preferredFormats", "bookingCharge", "showBookingCharge", "availabilityStatus", "approvalStatus", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Match booking request between a team organizer and a verified player.",
+      "type": "object",
+      "properties": {
+        "requesterId": { "type": "string" },
+        "requesterName": { "type": "string" },
+        "requesterPhone": { "type": "string" },
+        "playerId": { "type": "string" },
+        "playerName": { "type": "string" },
+        "playerRole": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "matchDate": { "type": "string" },
+        "matchTime": { "type": "string" },
+        "venueLocation": { "type": "string" },
+        "matchFormat": { "type": "string" },
+        "offeredFee": { "type": "integer" },
+        "matchNotes": { "type": "string" },
+        "status": { "type": "string", "enum": ["Pending", "Accepted", "Rejected", "Completed", "Cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requesterId", "requesterName", "requesterPhone", "playerId", "playerName", "playerRole", "participantUids", "matchDate", "matchTime", "venueLocation", "matchFormat", "offeredFee", "matchNotes", "status", "createdAt", "updatedAt"]
+    },
+    "Referral": {
+      "title": "Referral",
+      "description": "Fraud-proof ₹100 player referral tracking record keyed by referredUserId.",
+      "type": "object",
+      "properties": {
+        "referrerUid": { "type": "string" },
+        "referredUserId": { "type": "string" },
+        "referredUserName": { "type": "string" },
+        "referralCode": { "type": "string" },
+        "status": { "type": "string", "enum": ["Registered", "Pending Verification", "Approved", "Rejected"] },
+        "rewardAmount": { "type": "integer" },
+        "rewardCredited": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referrerUid", "referredUserId", "referredUserName", "referralCode", "status", "rewardAmount", "rewardCredited", "createdAt", "updatedAt"]
+    },
+    "Wallet": {
+      "title": "Wallet",
+      "description": "User reward wallet tracking available balance, earnings, and pending withdrawals.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "balance": { "type": "integer" },
+        "totalEarned": { "type": "integer" },
+        "totalWithdrawn": { "type": "integer" },
+        "pendingWithdrawal": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "balance", "totalEarned", "totalWithdrawn", "pendingWithdrawal", "createdAt", "updatedAt"]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Immutable wallet transaction ledger entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["Referral Bonus", "Withdrawal", "Withdrawal Refund"] },
+        "amount": { "type": "integer" },
+        "direction": { "type": "string", "enum": ["credit", "debit"] },
+        "description": { "type": "string" },
+        "referenceId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "amount", "direction", "description", "referenceId", "createdAt"]
+    },
+    "WithdrawalRequest": {
+      "title": "WithdrawalRequest",
+      "description": "Wallet withdrawal request via UPI or Bank Transfer.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "amount": { "type": "integer" },
+        "method": { "type": "string", "enum": ["UPI", "Bank Transfer"] },
+        "upiId": { "type": "string" },
+        "bankAccountName": { "type": "string" },
+        "bankAccountNumber": { "type": "string" },
+        "bankIfsc": { "type": "string" },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Rejected"] },
+        "payoutReferenceId": { "type": "string" },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "amount", "method", "status", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Cricket equipment marketplace item.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "specifications": { "type": "string" },
+        "regularPrice": { "type": "integer" },
+        "discountedPrice": { "type": "integer" },
+        "stock": { "type": "integer" },
+        "photosBase64": { "type": "array" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "description", "specifications", "regularPrice", "discountedPrice", "stock", "photosBase64", "active", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer store order with 7-stage delivery tracking.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "district": { "type": "string" },
+        "townVillage": { "type": "string" },
+        "pinCode": { "type": "string" },
+        "addressLine": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["Cash on Delivery", "UPI Payment"] },
+        "upiTransactionId": { "type": "string" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "integer" },
+        "totalSavings": { "type": "integer" },
+        "totalAmount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["Order Placed", "Confirmed", "Packed", "Shipped", "Out for Delivery", "Delivered", "Cancelled"] },
+        "trackingNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerName", "customerPhone", "district", "townVillage", "pinCode", "addressLine", "paymentMethod", "items", "subtotal", "totalSavings", "totalAmount", "status", "createdAt", "updatedAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "Per-user real-time notification entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "category": { "type": "string", "enum": ["player", "booking", "referral", "order", "announcement", "system"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "category", "read", "createdAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Platform-wide admin announcement feed entry.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "priority": { "type": "string", "enum": ["Normal", "Important", "Tournament"] },
+        "active": { "type": "boolean" },
+        "authorUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "priority", "active", "authorUid", "createdAt", "updatedAt"]
+    },
+    "SupportReport": {
+      "title": "SupportReport",
+      "description": "User report or support ticket for admin moderation.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "reporterName": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["Player", "User", "Post", "Story", "Support"] },
+        "targetId": { "type": "string" },
+        "subject": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["Open", "Resolved", "Dismissed"] },
+        "adminResponse": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "reporterName", "targetType", "subject", "details", "status", "createdAt", "updatedAt"]
+    },
+    "UserSummary": {
+      "title": "UserSummary",
+      "description": "Public social profile summary (non-PII) for followers/following lists, usernames, verification badge, and counters.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "username": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "photoBase64": { "type": "string" },
+        "role": { "type": "string", "enum": ["customer", "player", "admin"] },
+        "playingRole": { "type": "string" },
+        "district": { "type": "string" },
+        "townVillage": { "type": "string" },
+        "verifiedPlayer": { "type": "boolean" },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "postsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "username", "role", "verifiedPlayer", "followersCount", "followingCount", "postsCount", "createdAt", "updatedAt"]
+    },
+    "FollowRecord": {
+      "title": "FollowRecord",
+      "description": "Directed social follow relationship keyed deterministically by {followerId}_{followingId}.",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string" },
+        "followingId": { "type": "string" },
+        "followerName": { "type": "string" },
+        "followerUsername": { "type": "string" },
+        "followerPhotoBase64": { "type": "string" },
+        "followingName": { "type": "string" },
+        "followingUsername": { "type": "string" },
+        "followingPhotoBase64": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerId", "followingId", "followerName", "followingName", "createdAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Cricket social feed post supporting text, photo, or video content with likes and comments counters.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "authorRole": { "type": "string" },
+        "authorPhotoUrl": { "type": "string" },
+        "authorPhotoBase64": { "type": "string" },
+        "authorVerified": { "type": "boolean" },
+        "postType": { "type": "string", "enum": ["text", "photo", "video"] },
+        "caption": { "type": "string" },
+        "mediaUrl": { "type": "string" },
+        "photoBase64": { "type": "string" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "postType", "caption", "likesCount", "commentsCount", "createdAt", "updatedAt"]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "Per-user post like record keyed by userId.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "createdAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Comment on a cricket social post.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorPhotoBase64": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "authorId", "authorName", "text", "createdAt"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "Ephemeral 24-hour player status/story supporting text, photo, or video.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "authorPhotoUrl": { "type": "string" },
+        "authorPhotoBase64": { "type": "string" },
+        "authorVerified": { "type": "boolean" },
+        "storyType": { "type": "string", "enum": ["text", "photo", "video"] },
+        "textContent": { "type": "string" },
+        "caption": { "type": "string" },
+        "mediaUrl": { "type": "string" },
+        "photoBase64": { "type": "string" },
+        "backgroundTone": { "type": "string", "enum": ["emerald", "charcoal", "slate", "sand"] },
+        "viewsCount": { "type": "integer" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "storyType", "viewsCount", "expiresAt", "createdAt"]
+    },
+    "StoryView": {
+      "title": "StoryView",
+      "description": "Story view receipt keyed by viewerId.",
+      "type": "object",
+      "properties": {
+        "viewerId": { "type": "string" },
+        "viewerName": { "type": "string" },
+        "viewerPhotoBase64": { "type": "string" },
+        "viewedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["viewerId", "viewerName", "viewedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": { "schema": "AdminRecord", "description": "Admin role registry." },
+    "/users/{userId}": { "schema": "UserProfile", "description": "User profiles with private contact info and roles." },
+    "/user_summaries/{userId}": { "schema": "UserSummary", "description": "Public social summaries with counters." },
+    "/follows/{followId}": { "schema": "FollowRecord", "description": "Directed follow relationships." },
+    "/posts/{postId}": { "schema": "Post", "description": "User cricket posts." },
+    "/posts/{postId}/likes/{userId}": { "schema": "PostLike", "description": "Post likes." },
+    "/posts/{postId}/comments/{commentId}": { "schema": "PostComment", "description": "Post comments." },
+    "/stories/{storyId}": { "schema": "Story", "description": "24-hour player stories and statuses." },
+    "/stories/{storyId}/views/{viewerId}": { "schema": "StoryView", "description": "Story viewer logs." },
+    "/phone_registry/{regId}": { "schema": "PhoneRegistry", "description": "Legacy phone/WhatsApp registry." },
+    "/referral_codes/{code}": { "schema": "ReferralCodeLookup", "description": "Referral code to UID mapping." },
+    "/players/{playerId}": { "schema": "PlayerProfile", "description": "Cricket player listings keyed by userId." },
+    "/bookings/{bookingId}": { "schema": "Booking", "description": "Match booking requests and lifecycle." },
+    "/referrals/{referredUserId}": { "schema": "Referral", "description": "Referral tracking keyed by referred user UID." },
+    "/wallets/{userId}": { "schema": "Wallet", "description": "User referral reward wallet." },
+    "/wallet_transactions/{txId}": { "schema": "WalletTransaction", "description": "Immutable wallet transaction ledger." },
+    "/withdrawals/{withdrawalId}": { "schema": "WithdrawalRequest", "description": "UPI/Bank withdrawal requests." },
+    "/products/{productId}": { "schema": "Product", "description": "Cricket equipment catalog." },
+    "/orders/{orderId}": { "schema": "Order", "description": "Store orders and 7-stage delivery tracking." },
+    "/notifications/{notificationId}": { "schema": "AppNotification", "description": "In-app notifications per user." },
+    "/announcements/{announcementId}": { "schema": "Announcement", "description": "Admin announcements." },
+    "/reports/{reportId}": { "schema": "SupportReport", "description": "User reports and support tickets." }
+  }
+}
